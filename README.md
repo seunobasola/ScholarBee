@@ -13,6 +13,20 @@ npm test         # unit tests (Vitest)
 npm run build    # production build
 ```
 
+## Live site
+
+https://seunobasola.github.io/ScholarBee/
+
+Every push to `main` runs the tests, builds a static export and publishes it with GitHub Actions (`.github/workflows/deploy.yml`).
+
+One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Without it the deploy step fails with "Ensure GitHub Pages has been enabled".
+
+To preview the Pages build locally, build with the base path and serve the `out` folder at `/ScholarBee/`:
+
+```bash
+PAGES_BASE_PATH=/ScholarBee npm run build
+```
+
 ## Stack
 
 - **Next.js 16.5.2** (App Router, Turbopack) and **React 19.3.1**, in plain JavaScript
