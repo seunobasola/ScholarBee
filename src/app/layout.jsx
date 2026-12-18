@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import './globals.css';
 import { LAST_CHECKED } from '../data/opportunities.js';
+import SiteNav from '../components/SiteNav.jsx';
 
 export const metadata = {
   title: {
@@ -45,9 +46,7 @@ export default function RootLayout({ children }) {
                 Scholar<span>Bee</span>
               </span>
             </Link>
-            <a href="#directory" className="site-header__link">
-              Browse opportunities
-            </a>
+            <SiteNav />
           </div>
         </header>
 
@@ -67,6 +66,9 @@ export default function RootLayout({ children }) {
               <p>
                 Links and deadlines were last checked on {checked}. Programmes change every year, so always confirm the
                 details on the official site before you apply.
+              </p>
+              <p className="site-footer__more">
+                Need help choosing or applying? <Link href="/guidance">Ask for guidance</Link>.
               </p>
             </div>
           </div>

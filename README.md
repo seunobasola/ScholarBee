@@ -27,6 +27,10 @@ To preview the Pages build locally, build with the base path and serve the `out`
 PAGES_BASE_PATH=/ScholarBee npm run build
 ```
 
+## Guidance form
+
+The **Ask for guidance** page (`/guidance`) sends students' questions through [Formspree](https://formspree.io), which emails them to you; replying to the email answers the student. To connect it, create a form on Formspree and paste its ID (the part after `/f/`) into `FORMSPREE_FORM_ID` in `src/config/contact.js`. Until then the page shows that the form is being set up.
+
 ## Stack
 
 - **Next.js 16.5.2** (App Router, Turbopack) and **React 19.3.1**, in plain JavaScript
