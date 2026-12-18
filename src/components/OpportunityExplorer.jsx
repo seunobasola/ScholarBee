@@ -96,15 +96,9 @@ export default function OpportunityExplorer({ seed }) {
 
       <section id="directory" className="directory" aria-labelledby="directory-heading">
         <div className="container">
-          <div className="section-head section-head--split">
-            <div>
-              <h2 id="directory-heading">All opportunities</h2>
-              <p className="section-head__note">Filter by type, scope, sector and level, or save the ones you like.</p>
-            </div>
-            <button type="button" className="btn btn--outline" onClick={() => setSubmitOpen(true)}>
-              <Icon name="plus" size={18} />
-              Submit an opportunity
-            </button>
+          <div className="section-head">
+            <h2 id="directory-heading">All opportunities</h2>
+            <p className="section-head__note">Filter by type, scope, sector and level, or save the ones you like.</p>
           </div>
 
           {notice && (
@@ -183,6 +177,19 @@ export default function OpportunityExplorer({ seed }) {
                   )}
                 </div>
               )}
+
+              <aside className="suggest" aria-labelledby="suggest-heading">
+                <div>
+                  <h3 id="suggest-heading" className="suggest__title">
+                    Know an opportunity we have missed?
+                  </h3>
+                  <p className="suggest__text">Share a scholarship or internship so other students can find it.</p>
+                </div>
+                <button type="button" className="btn btn--primary" onClick={() => setSubmitOpen(true)}>
+                  <Icon name="plus" size={18} />
+                  Submit an opportunity
+                </button>
+              </aside>
             </div>
           </div>
         </div>
