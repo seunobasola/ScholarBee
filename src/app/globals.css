@@ -1654,6 +1654,77 @@ textarea {
   margin-top: 10px;
 }
 
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--slate-700);
+}
+
+.site-footer__copy {
+  color: var(--slate-300);
+  font-size: 0.875rem;
+}
+
+/* Social media icons */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.social__title {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.social__soon {
+  color: var(--slate-300);
+  font-weight: 400;
+}
+
+.social__list {
+  display: flex;
+  gap: 10px;
+}
+
+.social__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--slate-700);
+  border-radius: 999px;
+  background: var(--slate-800);
+  color: var(--white);
+  transition:
+    background-color var(--speed) var(--ease),
+    border-color var(--speed) var(--ease);
+}
+
+a.social__link:hover {
+  border-color: transparent;
+}
+
+.social__link--facebook:hover {
+  background: #1877f2;
+}
+
+.social__link--instagram:hover {
+  background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888);
+}
+
+.social__link--pending {
+  color: var(--slate-300);
+  cursor: default;
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

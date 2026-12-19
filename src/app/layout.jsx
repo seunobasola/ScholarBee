@@ -2,6 +2,7 @@ import Link from 'next/link';
 import './globals.css';
 import { LAST_CHECKED } from '../data/opportunities.js';
 import SiteNav from '../components/SiteNav.jsx';
+import SocialLinks from '../components/SocialLinks.jsx';
 
 export const metadata = {
   title: {
@@ -71,6 +72,10 @@ export default function RootLayout({ children }) {
                 Need help choosing or applying? <Link href="/guidance">Ask for guidance</Link>.
               </p>
             </div>
+          </div>
+          <div className="container site-footer__bottom">
+            <SocialLinks />
+            <p className="site-footer__copy">© {new Date().getFullYear()} ScholarBee</p>
           </div>
         </footer>
       </body>
