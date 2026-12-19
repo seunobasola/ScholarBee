@@ -3,6 +3,7 @@ import { OPPORTUNITIES } from '../data/opportunities.js';
 import { LEVEL_BY_ID, SCOPE_BY_ID, SECTORS, SECTOR_BY_ID, TYPE_BY_ID } from '../data/taxonomy.js';
 import {
   EMPTY_FILTERS,
+  closedScholarships,
   daysUntil,
   deadlineStatus,
   groupBySector,
@@ -38,6 +39,30 @@ describe('seed data', () => {
   });
 });
 
+describe('closed scholarships', () => {
+  it('lists scholarships whose round has ended, each with a next-call note', () => {
+    const closed = closedScholarships(OPPORTUNITIES, TODAY);
+    expect(closed.map((o) => o.id).sort()).toEqual([
+      'chevening-scholarships',
+      'commonwealth-shared-scholarships',
+      'fulbright-foreign-student-program',
+      'mtn-science-technology-scholarship',
+    ]);
+    expect(closed.every((o) => o.nextCall)).toBe(true);
+  });
+
+  it('adds scholarships once their deadline passes, but never internships', () => {
+    const ids = closedScholarships(OPPORTUNITIES, '2027-01-01').map((o) => o.id);
+    expect(ids[0]).toBe('nlng-undergraduate-scholarship'); // dated, most recently closed, first
+    expect(ids).not.toContain('au-youth-volunteer-corps');
+  });
+
+  it('sorts marked-closed rounds after open and rolling ones in the directory', () => {
+    const sorted = sortOpportunities(OPPORTUNITIES, TODAY).map((o) => o.id);
+    expect(sorted.indexOf('chevening-scholarships')).toBeGreaterThan(sorted.indexOf('kpmg-nigeria-internships'));
+  });
+});
+
 describe('search and filters', () => {
   it('matches keywords in any order, ignoring case', () => {
     expect(matchesQuery(byId('chevening-scholarships'), 'UNITED kingdom')).toBe(true);
@@ -70,6 +95,8 @@ describe('deadlines', () => {
     expect(deadlineStatus({ deadline: '2027-03-01' }, TODAY).kind).toBe('open');
     expect(deadlineStatus({ deadline: '2026-12-01' }, TODAY).kind).toBe('closed');
     expect(deadlineStatus({ deadline: null }, TODAY).kind).toBe('none');
+    expect(deadlineStatus({ deadline: null, roundClosed: true }, TODAY).kind).toBe('closed');
+    expect(deadlineStatus({ deadline: null, roundClosed: true }, null).kind).toBe('closed');
     expect(deadlineStatus({ deadline: '2026-12-31' }, null).kind).toBe('none');
   });
 

@@ -1480,6 +1480,146 @@ textarea {
   color: var(--emerald-900);
 }
 
+/* ---------- Closed scholarships page ---------- */
+
+.closed-page {
+  display: grid;
+  gap: 28px;
+  padding-top: 28px;
+}
+
+@media (min-width: 900px) {
+  .closed-page {
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    align-items: start;
+    padding-top: 40px;
+  }
+
+  .watch-tips {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+.watch-tips {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--amber-200);
+  border-radius: var(--radius);
+  background: var(--amber-50);
+}
+
+.closed-page .results-count {
+  margin-top: 0;
+}
+
+.closed-list {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 1100px) {
+  .closed-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.closed-list > li {
+  display: flex;
+}
+
+.closed-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+}
+
+.closed-card .deadline__chip {
+  margin-left: 0;
+}
+
+.closed-card__facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.closed-card__facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--slate-600);
+}
+
+.closed-card__facts dd {
+  margin: 2px 0 0;
+}
+
+.closed-card__next {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--emerald-50);
+}
+
+.closed-card__next dt {
+  color: var(--emerald-800);
+}
+
+.closed-card__next dd {
+  color: var(--slate-900);
+  font-weight: 600;
+}
+
+.closed-page__back {
+  margin-top: 24px;
+}
+
+/* "Closed scholarships" link at the bottom of the home page */
+.closed-cta {
+  margin-top: 40px;
+}
+
+.closed-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  background: var(--slate-50);
+}
+
+@media (min-width: 640px) {
+  .closed-cta__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.closed-cta__title {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.closed-cta__text {
+  margin-top: 4px;
+  color: var(--slate-700);
+}
+
+.closed-cta .btn {
+  flex: none;
+}
+
 /* Header navigation */
 .site-nav {
   display: flex;

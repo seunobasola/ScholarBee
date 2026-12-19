@@ -5,6 +5,8 @@
  * - `deadline` is an ISO date only when a current deadline was found. `deadlineIsEstimate`
  *   marks dates based on past cycles rather than an official announcement.
  * - `deadline: null` means rolling, or the current round has closed; `deadlineNote` explains.
+ * - `roundClosed: true` marks a round that has ended with no new date yet; `nextCall` says when
+ *   the next call is expected. These appear on the "Closed for now" page.
  * Programmes change every year, so the app always tells people to confirm on the official site.
  */
 
@@ -69,6 +71,8 @@ export const OPPORTUNITIES = [
     deadline: null,
     deadlineIsEstimate: false,
     deadlineNote: 'The 2026 round has closed. Applications have usually opened around April to May.',
+    roundClosed: true,
+    nextCall: 'Around April to May 2027, if the usual pattern holds.',
     url: 'https://www.mtn.ng/scholarships/',
   },
   {
@@ -229,6 +233,8 @@ export const OPPORTUNITIES = [
     deadline: null,
     deadlineIsEstimate: false,
     deadlineNote: 'The 2027/28 round closed on 6 October 2026. Applications usually open again in early August.',
+    roundClosed: true,
+    nextCall: 'Early August 2027, for 2028/29 study.',
     url: 'https://www.chevening.org/scholarship/nigeria/',
   },
   {
@@ -249,6 +255,8 @@ export const OPPORTUNITIES = [
     deadline: null,
     deadlineIsEstimate: false,
     deadlineNote: 'The 2027/28 round closed on 8 December 2026. It has usually reopened in November.',
+    roundClosed: true,
+    nextCall: 'Around November 2027, for 2028/29 study.',
     url: 'https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/',
   },
   {
@@ -269,6 +277,8 @@ export const OPPORTUNITIES = [
     deadline: null,
     deadlineIsEstimate: false,
     deadlineNote: 'The Nigeria call has usually closed around 1 June. The next date is not yet announced.',
+    roundClosed: true,
+    nextCall: 'Not yet announced. The Nigeria call has usually run in the first half of the year.',
     url: 'https://foreign.fulbrightonline.org/',
   },
   {

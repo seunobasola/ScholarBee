@@ -35,10 +35,25 @@ export function daysUntil(deadline, today) {
  */
 export function deadlineStatus(opp, today) {
   const days = daysUntil(opp.deadline, today);
-  if (days === null) return { kind: 'none', days: null };
+  if (days === null) return { kind: opp.roundClosed ? 'closed' : 'none', days: null };
   if (days < 0) return { kind: 'closed', days };
   if (days <= CLOSING_SOON_DAYS) return { kind: 'soon', days };
   return { kind: 'open', days };
+}
+
+/** True when the current round is over: marked as closed, or its deadline has passed. */
+export function isClosed(opp, today) {
+  return deadlineStatus(opp, today).kind === 'closed';
+}
+
+/**
+ * Scholarships whose current round is over, most recently closed first
+ * (dated ones by deadline, then those only marked closed, by title).
+ */
+export function closedScholarships(list, today) {
+  return list
+    .filter((opp) => opp.type === 'scholarship' && isClosed(opp, today))
+    .sort((a, b) => (b.deadline ?? '').localeCompare(a.deadline ?? '') || a.title.localeCompare(b.title));
 }
 
 /** Upcoming deadlines, soonest first. */
@@ -55,7 +70,7 @@ export function upcomingDeadlines(list, today, limit = 4) {
 export function sortOpportunities(list, today) {
   const rank = (opp) => {
     const days = daysUntil(opp.deadline, today);
-    if (days === null) return [1, 0];
+    if (days === null) return opp.roundClosed ? [2, 0] : [1, 0];
     if (days < 0) return [2, -days];
     return [0, days];
   };

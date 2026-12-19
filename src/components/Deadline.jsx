@@ -22,6 +22,8 @@ export default function Deadline({ opp, today, showNote = false }) {
             <time dateTime={opp.deadline}>{date}</time>
             {opp.deadlineIsEstimate && <span className="deadline__estimate"> (expected)</span>}
           </>
+        ) : status.kind === 'closed' ? (
+          <span>This round has ended</span>
         ) : (
           <span>Rolling or not yet announced</span>
         )}
