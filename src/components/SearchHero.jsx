@@ -4,7 +4,7 @@ import { QUICK_FILTERS } from '../data/taxonomy.js';
 import Icon from './Icon.jsx';
 
 /** Hero with the main keyword search and the quick-filter pills. */
-export default function SearchHero({ query, onQueryChange, activeQuick, onQuick, total }) {
+export default function SearchHero({ query, onQueryChange, activeQuick, onQuick }) {
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <div className="container hero__inner">
@@ -13,8 +13,8 @@ export default function SearchHero({ query, onQueryChange, activeQuick, onQuick,
           Find scholarships and internships that fit you
         </h1>
         <p className="hero__lede">
-          {total} hand-picked opportunities in Nigeria, across Africa and worldwide. Every link goes straight to the
-          official application page.
+          Great opportunities in Nigeria, across Africa and worldwide. Every link goes straight to the official
+          application page.
         </p>
 
         <form

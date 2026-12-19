@@ -92,7 +92,6 @@ export default function OpportunityExplorer({ seed }) {
         onQueryChange={setQuery}
         activeQuick={activeQuickId(filters)}
         onQuick={(pill) => setFilters({ ...EMPTY_FILTERS, ...pill.filter })}
-        total={seed.length}
       />
 
       <ClosingSoon items={closing} today={today} onOpen={setOpenId} />
