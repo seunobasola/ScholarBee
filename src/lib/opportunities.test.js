@@ -47,6 +47,7 @@ describe('closed scholarships', () => {
       'commonwealth-shared-scholarships',
       'fulbright-foreign-student-program',
       'mtn-science-technology-scholarship',
+      'rhodes-west-africa',
     ]);
     expect(closed.every((o) => o.nextCall)).toBe(true);
   });

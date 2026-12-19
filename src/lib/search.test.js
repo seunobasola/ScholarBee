@@ -42,7 +42,16 @@ describe('keyword search', () => {
     expect(ids('medicine')).toContain('who-internship-programme');
     expect(ids('law')).toContain('icc-internships-visiting-professionals');
     expect(ids('oil and gas')).toEqual(expect.arrayContaining(['nnpc-chevron-jv-scholarship', 'nlng-undergraduate-scholarship']));
-    expect(ids('remote')).toEqual(['tony-elumelu-entrepreneurship-programme']);
+    // Remote listings first; UNICEF follows because some of its placements can be done remotely
+    expect(ids('remote').slice(0, 2).sort()).toEqual(['tony-elumelu-entrepreneurship-programme', 'unv-online-volunteering']);
+    expect(ids('remote')).not.toContain('nlng-undergraduate-scholarship');
+  });
+
+  it('finds the UN opportunities', () => {
+    expect(ids('UN volunteer').slice(0, 2).sort()).toEqual(['un-volunteers', 'unv-online-volunteering']);
+    expect(ids('united nations internship')[0]).toBe('un-secretariat-internships');
+    expect(ids('hungary')[0]).toBe('stipendium-hungaricum');
+    expect(ids('turkey')).toContain('turkiye-scholarships');
   });
 
   it('ranks title and organisation matches above passing mentions', () => {
