@@ -1670,6 +1670,11 @@ textarea {
   font-size: 0.875rem;
 }
 
+.site-footer__credit {
+  color: var(--white);
+  font-weight: 600;
+}
+
 /* Social media icons */
 .social {
   display: flex;

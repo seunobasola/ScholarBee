@@ -75,7 +75,10 @@ export default function RootLayout({ children }) {
           </div>
           <div className="container site-footer__bottom">
             <SocialLinks />
-            <p className="site-footer__copy">© {new Date().getFullYear()} ScholarBee</p>
+            <p className="site-footer__copy">
+              © {new Date().getFullYear()} ScholarBee <span aria-hidden="true">·</span> Designed by{' '}
+              <span className="site-footer__credit">SeunObash</span>
+            </p>
           </div>
         </footer>
       </body>
