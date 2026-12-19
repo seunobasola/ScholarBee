@@ -6,8 +6,9 @@ import { useSavedIds } from '../hooks/useSavedIds.js';
 import { useToday } from '../hooks/useToday.js';
 import {
   EMPTY_FILTERS,
+  hasSearchTerms,
   matchesFilters,
-  matchesQuery,
+  searchOpportunities,
   sortOpportunities,
   upcomingDeadlines,
 } from '../lib/opportunities.js';
@@ -51,10 +52,12 @@ export default function OpportunityExplorer({ seed }) {
 
   const results = useMemo(() => {
     const pool = tab === 'saved' ? saved : all;
-    return sortOpportunities(
-      pool.filter((o) => matchesQuery(o, query) && matchesFilters(o, filters)),
+    // Deadline order first; a search then puts the best matches on top (ties keep deadline order)
+    const sorted = sortOpportunities(
+      pool.filter((o) => matchesFilters(o, filters)),
       today,
     );
+    return searchOpportunities(sorted, query);
   }, [tab, saved, all, query, filters, today]);
 
   const closing = useMemo(() => upcomingDeadlines(all, today), [all, today]);
@@ -140,6 +143,7 @@ export default function OpportunityExplorer({ seed }) {
               <p className="results-count" role="status" aria-live="polite">
                 {summary}
                 {query.trim() && <> for “{query.trim()}”</>}
+                {hasSearchTerms(query) && results.length > 1 && view === 'grid' && <>, best matches first</>}
               </p>
 
               {results.length > 0 ? (

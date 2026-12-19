@@ -1,39 +1,16 @@
-import { LEVEL_BY_ID, SCOPE_BY_ID, SECTORS, SECTOR_BY_ID, TYPE_BY_ID } from '../data/taxonomy.js';
+import { LEVEL_BY_ID, SECTORS } from '../data/taxonomy.js';
+import { scoreOpportunity } from './search.js';
+
+export { searchOpportunities, hasSearchTerms } from './search.js';
 
 /** Days within which an upcoming deadline counts as "closing soon". */
 export const CLOSING_SOON_DAYS = 30;
 
 export const EMPTY_FILTERS = { type: '', scope: '', sector: '', level: '', remote: false };
 
-const normalise = (text) =>
-  String(text ?? '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-
-/** Text a keyword search looks through: title, organisation, location and tags. */
-function searchText(opp) {
-  return normalise(
-    [
-      opp.title,
-      opp.organization,
-      opp.location,
-      opp.description,
-      opp.eligibility,
-      TYPE_BY_ID[opp.type]?.label,
-      SCOPE_BY_ID[opp.scope]?.label,
-      SCOPE_BY_ID[opp.scope]?.description,
-      SECTOR_BY_ID[opp.sector]?.label,
-    ].join(' '),
-  );
-}
-
-/** True when every word of the query appears somewhere in the opportunity. */
+/** True when any meaningful word of the query matches the opportunity (see search.js). */
 export function matchesQuery(opp, query) {
-  const words = normalise(query).split(/\s+/).filter(Boolean);
-  if (!words.length) return true;
-  const haystack = searchText(opp);
-  return words.every((w) => haystack.includes(w));
+  return scoreOpportunity(opp, query).isMatch;
 }
 
 export function matchesFilters(opp, filters = EMPTY_FILTERS) {
