@@ -877,7 +877,37 @@ a.social__link:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding-top: 2px;
+  margin-bottom: 4px;
+}
+
+/* Sector illustrations: a soft tinted tile behind each drawing */
+.art-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius);
+}
+
+.art-tile--general,
+.art-tile--business,
+.art-tile--briefcase,
+.art-tile--plane {
+  background: var(--peach-soft);
+}
+
+.art-tile--stem,
+.art-tile--health,
+.art-tile--agriculture,
+.art-tile--map {
+  background: var(--mint-soft);
+}
+
+.art-tile--tech,
+.art-tile--humanities,
+.art-tile--globe {
+  background: var(--blue-soft);
 }
 
 .opp-card__head .btn--icon {
@@ -1004,9 +1034,26 @@ a.social__link:hover {
   transform: translateY(-1px);
 }
 
-.cta > span {
+.cta__body {
   display: grid;
+  flex: 1 1 auto;
   gap: 4px;
+}
+
+.cta__art {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  padding: 6px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+@media (min-width: 480px) {
+  .cta__art {
+    width: 76px;
+    height: 76px;
+  }
 }
 
 .cta__title {
@@ -1221,6 +1268,28 @@ a.social__link:hover {
   padding: 20px 16px 24px;
   background: var(--white);
   border-radius: inherit;
+}
+
+/* Illustration band across the top of the detail popup */
+.dialog__panel.dialog__panel--banner {
+  padding-top: 0;
+}
+
+.detail__banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 132px;
+  margin: 0 -16px;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+@media (min-width: 640px) {
+  .detail__banner {
+    margin: 0 -28px;
+  }
 }
 
 @media (min-width: 640px) {

@@ -16,6 +16,7 @@ import {
 import { toOpportunity } from '../lib/submission.js';
 import ClosingSoon from './ClosingSoon.jsx';
 import Icon from './Icon.jsx';
+import Illustration from './Illustration.jsx';
 import OpportunityDetail from './OpportunityDetail.jsx';
 import Results from './Results.jsx';
 import SearchHero from './SearchHero.jsx';
@@ -185,14 +186,16 @@ export default function OpportunityExplorer({ seed }) {
 
           <div className="cta-row">
             <button type="button" className="cta cta--peach" onClick={() => setSubmitOpen(true)}>
-              <span>
+              <Illustration name="submit" size={72} className="cta__art" />
+              <span className="cta__body">
                 <span className="cta__title">Know an opportunity we missed?</span>
                 <span className="cta__text">Share a scholarship or internship for students in Nigeria &amp; beyond.</span>
               </span>
               <Icon name="plusCircle" size={22} />
             </button>
             <Link href="/closed" className="cta cta--mint">
-              <span>
+              <Illustration name="calendar" size={72} className="cta__art" />
+              <span className="cta__body">
                 <span className="cta__title">Missed a deadline?</span>
                 <span className="cta__text">View closed scholarships and expected next call dates.</span>
               </span>

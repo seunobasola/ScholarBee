@@ -7,7 +7,7 @@ import Icon from './Icon.jsx';
  * A modal built on the native <dialog>: it traps focus, closes on Escape and
  * returns focus to whatever opened it, with no extra code.
  */
-export default function Dialog({ open, onClose, title, description, children, wide = false }) {
+export default function Dialog({ open, onClose, title, description, children, wide = false, banner = null }) {
   const ref = useRef(null);
   const titleId = useId();
   const descId = useId();
@@ -34,7 +34,8 @@ export default function Dialog({ open, onClose, title, description, children, wi
       onClick={onClick}
     >
       {open && (
-        <div className="dialog__panel">
+        <div className={`dialog__panel${banner ? ' dialog__panel--banner' : ''}`}>
+          {banner}
           <header className="dialog__head">
             <h2 id={titleId} className="dialog__title">
               {title}

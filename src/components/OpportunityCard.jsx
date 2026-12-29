@@ -3,6 +3,7 @@
 import { SCOPE_BY_ID } from '../data/taxonomy.js';
 import { deadlineStatus, formatDeadline, levelLabels } from '../lib/opportunities.js';
 import ApplyLink from './ApplyLink.jsx';
+import Illustration, { sceneFor } from './Illustration.jsx';
 import SaveButton from './SaveButton.jsx';
 
 /** Short deadline text for the card footer: a countdown when close, otherwise the date. */
@@ -17,7 +18,7 @@ function deadlineText(opp, today) {
   return { text: formatDeadline(opp.deadline), kind: 'open', estimate: opp.deadlineIsEstimate };
 }
 
-/** One opportunity in the directory: scope tag, title, summary, level, deadline and the apply link. */
+/** One opportunity in the directory: sector illustration, tags, title, summary, level, deadline and the apply link. */
 export default function OpportunityCard({ opp, today, saved, onToggleSave, onOpen, headingLevel = 3 }) {
   const Heading = `h${headingLevel}`;
   const scope = SCOPE_BY_ID[opp.scope];
@@ -27,6 +28,13 @@ export default function OpportunityCard({ opp, today, saved, onToggleSave, onOpe
   return (
     <article className="opp-card">
       <header className="opp-card__head">
+        <span className={`art-tile art-tile--${sceneFor(opp)}`}>
+          <Illustration name={sceneFor(opp)} size={44} />
+        </span>
+        <SaveButton opp={opp} saved={saved} onToggle={onToggleSave} compact />
+      </header>
+
+      <div className="opp-card__body">
         <ul className="opp-card__tags" aria-label="Tags">
           <li className="tag tag--mint">
             {scope?.label}
@@ -36,10 +44,6 @@ export default function OpportunityCard({ opp, today, saved, onToggleSave, onOpe
           {opp.remote && <li className="tag tag--blue">Remote</li>}
           {opp.submitted && <li className="tag tag--peach">Submitted</li>}
         </ul>
-        <SaveButton opp={opp} saved={saved} onToggle={onToggleSave} compact />
-      </header>
-
-      <div className="opp-card__body">
         <Heading className="opp-card__title">
           <button type="button" className="opp-card__open" onClick={() => onOpen(opp.id)}>
             {opp.title}

@@ -6,6 +6,7 @@ import Badges from './Badges.jsx';
 import Deadline from './Deadline.jsx';
 import Dialog from './Dialog.jsx';
 import Icon from './Icon.jsx';
+import Illustration, { sceneFor } from './Illustration.jsx';
 import SaveButton from './SaveButton.jsx';
 
 /** The full detail view for one opportunity, shown in a dialog. */
@@ -19,7 +20,19 @@ export default function OpportunityDetail({ opp, today, saved, onToggleSave, onC
   }
 
   return (
-    <Dialog open={Boolean(opp)} onClose={onClose} title={opp?.title ?? ''} wide>
+    <Dialog
+      open={Boolean(opp)}
+      onClose={onClose}
+      title={opp?.title ?? ''}
+      wide
+      banner={
+        opp && (
+          <div className={`detail__banner art-tile--${sceneFor(opp)}`}>
+            <Illustration name={sceneFor(opp)} size={96} />
+          </div>
+        )
+      }
+    >
       {opp && (
         <div className="detail">
           <p className="detail__org">{opp.organization}</p>
