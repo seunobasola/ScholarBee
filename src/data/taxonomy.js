@@ -9,7 +9,7 @@ export const TYPES = [
 ];
 
 export const SCOPES = [
-  { id: 'local', label: 'Local', description: 'Nigeria' },
+  { id: 'local', label: 'National', description: 'Nigeria' },
   { id: 'regional', label: 'Regional', description: 'Africa / ECOWAS' },
   { id: 'international', label: 'International', description: 'Global' },
 ];
@@ -31,15 +31,15 @@ export const LEVELS = [
   { id: 'postgraduate', label: 'Postgraduate' },
 ];
 
-/** Shortcuts shown as pills under the search bar. Each one sets a single filter. */
+/** The filter pills above the directory. Each one sets a single filter. */
 export const QUICK_FILTERS = [
   { id: 'all', label: 'All' },
-  { id: 'scholarship', label: 'Scholarships', filter: { type: 'scholarship' } },
+  { id: 'undergraduate', label: 'Undergraduate', filter: { level: 'undergraduate' } },
+  { id: 'postgraduate', label: 'Postgraduate', filter: { level: 'postgraduate' } },
+  { id: 'local', label: 'National', filter: { scope: 'local' } },
+  { id: 'regional', label: 'Regional', filter: { scope: 'regional' } },
+  { id: 'international', label: 'International', filter: { scope: 'international' } },
   { id: 'internship', label: 'Internships', filter: { type: 'internship' } },
-  { id: 'stem', label: 'STEM', filter: { sector: 'stem' } },
-  { id: 'tech', label: 'Tech', filter: { sector: 'tech' } },
-  { id: 'local', label: 'In Nigeria', filter: { scope: 'local' } },
-  { id: 'remote', label: 'Remote', filter: { remote: true } },
 ];
 
 const byId = (list) => Object.fromEntries(list.map((item) => [item.id, item]));

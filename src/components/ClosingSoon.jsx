@@ -1,42 +1,45 @@
 'use client';
 
-import { CLOSING_SOON_DAYS } from '../lib/opportunities.js';
-import Badges from './Badges.jsx';
-import Deadline from './Deadline.jsx';
+import { SCOPE_BY_ID } from '../data/taxonomy.js';
+import { daysUntil, formatDeadline } from '../lib/opportunities.js';
 
-/** The next few dated deadlines, soonest first. */
-export default function ClosingSoon({ items, today, onOpen }) {
+/** The hero's "Closing soonest" card: the next few dated deadlines, soonest first. */
+export default function ClosingSoon({ items, today, urgentCount, onOpen }) {
   return (
-    <section className="closing" aria-labelledby="closing-heading">
-      <div className="container">
-        <div className="section-head">
-          <h2 id="closing-heading">Closing soon</h2>
-          <p className="section-head__note">
-            The next deadlines. Amber means fewer than {CLOSING_SOON_DAYS} days left.
-          </p>
-        </div>
-
-        {!today ? (
-          <p className="closing__empty" aria-busy="true">
-            Checking today’s date…
-          </p>
-        ) : items.length === 0 ? (
-          <p className="closing__empty">No dated deadlines coming up. Rolling opportunities are listed below.</p>
-        ) : (
-          <ol className="closing__list">
-            {items.map((opp) => (
-              <li key={opp.id} className="closing__item">
-                <button type="button" className="closing__card" onClick={() => onOpen(opp.id)}>
-                  <span className="closing__title">{opp.title}</span>
-                  <span className="closing__org">{opp.organization}</span>
-                </button>
-                <Badges opp={opp} showSector={false} />
-                <Deadline opp={opp} today={today} />
-              </li>
-            ))}
-          </ol>
-        )}
+    <section id="closing" className="closing" aria-labelledby="closing-heading">
+      <div className="closing__head">
+        <h2 id="closing-heading" className="closing__heading">
+          Closing soonest
+        </h2>
+        {today && urgentCount > 0 && <span className="chip chip--warm">{urgentCount} urgent</span>}
       </div>
+
+      {!today ? (
+        <p className="closing__empty" aria-busy="true">
+          Checking today’s date…
+        </p>
+      ) : items.length === 0 ? (
+        <p className="closing__empty">No dated deadlines coming up. Rolling opportunities are listed below.</p>
+      ) : (
+        <ol className="closing__list">
+          {items.map((opp) => {
+            const days = daysUntil(opp.deadline, today);
+            return (
+              <li key={opp.id}>
+                <button type="button" className="closing__item" onClick={() => onOpen(opp.id)}>
+                  <span className="closing__text">
+                    <span className="closing__title">{opp.title}</span>
+                    <span className="closing__meta">
+                      {SCOPE_BY_ID[opp.scope]?.label} · {formatDeadline(opp.deadline)}
+                    </span>
+                  </span>
+                  <span className="chip chip--warm">{days === 0 ? 'today' : `${days}d left`}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </section>
   );
 }

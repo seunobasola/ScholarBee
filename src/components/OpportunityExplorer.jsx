@@ -1,12 +1,13 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
 import { QUICK_FILTERS } from '../data/taxonomy.js';
 import { useSavedIds } from '../hooks/useSavedIds.js';
 import { useToday } from '../hooks/useToday.js';
 import {
   EMPTY_FILTERS,
-  hasSearchTerms,
+  deadlineStatus,
   matchesFilters,
   searchOpportunities,
   sortOpportunities,
@@ -14,25 +15,24 @@ import {
 } from '../lib/opportunities.js';
 import { toOpportunity } from '../lib/submission.js';
 import ClosingSoon from './ClosingSoon.jsx';
-import FilterPanel from './FilterPanel.jsx';
 import Icon from './Icon.jsx';
 import OpportunityDetail from './OpportunityDetail.jsx';
 import Results from './Results.jsx';
 import SearchHero from './SearchHero.jsx';
-import SegmentedControl from './SegmentedControl.jsx';
+import { SUBMIT_EVENT } from './SiteHeader.jsx';
 import SubmitOpportunity from './SubmitOpportunity.jsx';
 
 const sameFilters = (a, b) => Object.keys(EMPTY_FILTERS).every((k) => a[k] === b[k]);
 
-/** Which quick-filter pill matches the current filters, if any. */
+/** Which filter pill matches the current filters, if any. */
 function activeQuickId(filters) {
   const pill = QUICK_FILTERS.find((p) => sameFilters(filters, { ...EMPTY_FILTERS, ...p.filter }));
   return pill?.id ?? null;
 }
 
 /**
- * The whole browsing experience: search, quick filters, closing soon, the directory
- * (filters, All/Saved tabs, grid or grouped view), the detail dialog and the submit form.
+ * The whole browsing experience: hero search and closing-soon card, the filter pills,
+ * the grid (all or saved), the detail dialog and the submit form.
  */
 export default function OpportunityExplorer({ seed }) {
   const today = useToday();
@@ -41,11 +41,21 @@ export default function OpportunityExplorer({ seed }) {
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [tab, setTab] = useState('all');
-  const [view, setView] = useState('grid');
   const [submitted, setSubmitted] = useState([]);
   const [openId, setOpenId] = useState(null);
   const [submitOpen, setSubmitOpen] = useState(false);
   const [notice, setNotice] = useState('');
+
+  // The header's "Submit opportunity" button: an event on this page, or /#submit from other pages
+  useEffect(() => {
+    const open = () => setSubmitOpen(true);
+    window.addEventListener(SUBMIT_EVENT, open);
+    if (window.location.hash === '#submit') {
+      history.replaceState(null, '', window.location.pathname);
+      open();
+    }
+    return () => window.removeEventListener(SUBMIT_EVENT, open);
+  }, []);
 
   const all = useMemo(() => [...submitted, ...seed], [submitted, seed]);
   const saved = useMemo(() => all.filter((o) => savedIds.includes(o.id)), [all, savedIds]);
@@ -60,10 +70,16 @@ export default function OpportunityExplorer({ seed }) {
     return searchOpportunities(sorted, query);
   }, [tab, saved, all, query, filters, today]);
 
-  const closing = useMemo(() => upcomingDeadlines(all, today), [all, today]);
-  const activeCount = Object.keys(EMPTY_FILTERS).filter((k) => filters[k] !== EMPTY_FILTERS[k]).length;
-  const narrowed = activeCount > 0 || query.trim() !== '';
+  const closing = useMemo(() => upcomingDeadlines(all, today, 3), [all, today]);
+  const urgentCount = useMemo(
+    () => (today ? all.filter((o) => deadlineStatus(o, today).kind === 'soon').length : 0),
+    [all, today],
+  );
+  const narrowed = activeQuickId(filters) !== 'all' || query.trim() !== '';
   const openOpp = all.find((o) => o.id === openId) ?? null;
+  const activeQuick = activeQuickId(filters);
+
+  const countFor = (pill) => all.filter((o) => matchesFilters(o, { ...EMPTY_FILTERS, ...pill.filter })).length;
 
   const clearAll = () => {
     setFilters(EMPTY_FILTERS);
@@ -78,29 +94,48 @@ export default function OpportunityExplorer({ seed }) {
     setNotice(`“${opp.title}” was added to the directory for this session.`);
   };
 
-  const summary =
-    tab === 'saved' && saved.length === 0
-      ? 'You have not saved anything yet.'
-      : `Showing ${results.length} of ${tab === 'saved' ? saved.length : all.length} ${
-          tab === 'saved' ? 'saved ' : ''
-        }opportunities`;
-
   return (
     <>
-      <SearchHero
-        query={query}
-        onQueryChange={setQuery}
-        activeQuick={activeQuickId(filters)}
-        onQuick={(pill) => setFilters({ ...EMPTY_FILTERS, ...pill.filter })}
-      />
-
-      <ClosingSoon items={closing} today={today} onOpen={setOpenId} />
+      <SearchHero query={query} onQueryChange={setQuery}>
+        <ClosingSoon items={closing} today={today} urgentCount={urgentCount} onOpen={setOpenId} />
+      </SearchHero>
 
       <section id="directory" className="directory" aria-labelledby="directory-heading">
         <div className="container">
-          <div className="section-head">
-            <h2 id="directory-heading">All opportunities</h2>
-            <p className="section-head__note">Filter by type, scope, sector and level, or save the ones you like.</p>
+          <h2 id="directory-heading" className="visually-hidden">
+            All opportunities
+          </h2>
+
+          <div className="filterbar">
+            <div className="filterbar__pills" role="group" aria-label="Filter opportunities">
+              {QUICK_FILTERS.map((pill) => (
+                <button
+                  key={pill.id}
+                  type="button"
+                  className="pill"
+                  aria-pressed={activeQuick === pill.id}
+                  onClick={() => setFilters({ ...EMPTY_FILTERS, ...pill.filter })}
+                >
+                  {pill.label}
+                  {pill.id === 'all' && ` (${countFor(pill)})`}
+                </button>
+              ))}
+            </div>
+            <div className="filterbar__end">
+              <p className="filterbar__count" role="status" aria-live="polite">
+                {results.length} {results.length === 1 ? 'opportunity' : 'opportunities'}
+                {query.trim() && <span className="visually-hidden"> for “{query.trim()}”</span>}
+              </p>
+              <button
+                type="button"
+                className="pill"
+                aria-pressed={tab === 'saved'}
+                onClick={() => setTab(tab === 'saved' ? 'all' : 'saved')}
+              >
+                <Icon name="bookmark" size={13} filled={tab === 'saved'} />
+                Saved ({saved.length})
+              </button>
+            </div>
           </div>
 
           {notice && (
@@ -112,88 +147,57 @@ export default function OpportunityExplorer({ seed }) {
             </p>
           )}
 
-          <div className="directory__layout">
-            <aside className="directory__side" aria-label="Filters">
-              <FilterPanel filters={filters} onChange={setFilters} onClear={() => setFilters(EMPTY_FILTERS)} activeCount={activeCount} />
-            </aside>
-
-            <div className="directory__main">
-              <div className="toolbar">
-                <SegmentedControl
-                  label="Show"
-                  value={tab}
-                  onChange={setTab}
-                  options={[
-                    { id: 'all', label: 'All', count: all.length },
-                    { id: 'saved', label: 'Saved', count: saved.length, icon: <Icon name="bookmark" size={16} /> },
-                  ]}
-                />
-                <SegmentedControl
-                  label="Layout"
-                  value={view}
-                  onChange={setView}
-                  options={[
-                    { id: 'grid', label: 'Grid', icon: <Icon name="grid" size={16} /> },
-                    { id: 'grouped', label: 'By sector', icon: <Icon name="list" size={16} /> },
-                  ]}
-                />
-              </div>
-
-              <p className="results-count" role="status" aria-live="polite">
-                {summary}
-                {query.trim() && <> for “{query.trim()}”</>}
-                {hasSearchTerms(query) && results.length > 1 && view === 'grid' && <>, best matches first</>}
-              </p>
-
-              {results.length > 0 ? (
-                <Results
-                  items={results}
-                  view={view}
-                  today={today}
-                  savedIds={savedIds}
-                  onToggleSave={toggleSaved}
-                  onOpen={setOpenId}
-                />
+          {results.length > 0 ? (
+            <Results
+              items={results}
+              view="grid"
+              today={today}
+              savedIds={savedIds}
+              onToggleSave={toggleSaved}
+              onOpen={setOpenId}
+            />
+          ) : (
+            <div className="empty">
+              {tab === 'saved' && saved.length === 0 ? (
+                <>
+                  <p className="empty__title">No saved opportunities yet</p>
+                  <p>
+                    Tap the bookmark on any opportunity to keep it here. Saved items stay on this device, with no
+                    account needed.
+                  </p>
+                  <button type="button" className="btn btn--outline" onClick={() => setTab('all')}>
+                    Browse all opportunities
+                  </button>
+                </>
               ) : (
-                <div className="empty">
-                  {tab === 'saved' && saved.length === 0 ? (
-                    <>
-                      <p className="empty__title">No saved opportunities yet</p>
-                      <p>
-                        Tap the bookmark on any opportunity to keep it here. Saved items stay on this device, with no
-                        account needed.
-                      </p>
-                      <button type="button" className="btn btn--outline" onClick={() => setTab('all')}>
-                        Browse all opportunities
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <p className="empty__title">Nothing matches those filters</p>
-                      <p>Try a different keyword or remove a filter.</p>
-                      {narrowed && (
-                        <button type="button" className="btn btn--outline" onClick={clearAll}>
-                          Clear search and filters
-                        </button>
-                      )}
-                    </>
+                <>
+                  <p className="empty__title">Nothing matches those filters</p>
+                  <p>Try a different keyword or another filter.</p>
+                  {narrowed && (
+                    <button type="button" className="btn btn--outline" onClick={clearAll}>
+                      Clear search and filters
+                    </button>
                   )}
-                </div>
+                </>
               )}
-
-              <aside className="suggest" aria-labelledby="suggest-heading">
-                <div>
-                  <h3 id="suggest-heading" className="suggest__title">
-                    Know an opportunity we have missed?
-                  </h3>
-                  <p className="suggest__text">Share a scholarship or internship so other students can find it.</p>
-                </div>
-                <button type="button" className="btn btn--primary" onClick={() => setSubmitOpen(true)}>
-                  <Icon name="plus" size={18} />
-                  Submit an opportunity
-                </button>
-              </aside>
             </div>
+          )}
+
+          <div className="cta-row">
+            <button type="button" className="cta cta--peach" onClick={() => setSubmitOpen(true)}>
+              <span>
+                <span className="cta__title">Know an opportunity we missed?</span>
+                <span className="cta__text">Share a scholarship or internship for students in Nigeria &amp; beyond.</span>
+              </span>
+              <Icon name="plusCircle" size={22} />
+            </button>
+            <Link href="/closed" className="cta cta--mint">
+              <span>
+                <span className="cta__title">Missed a deadline?</span>
+                <span className="cta__text">View closed scholarships and expected next call dates.</span>
+              </span>
+              <Icon name="history" size={22} />
+            </Link>
           </div>
         </div>
       </section>
