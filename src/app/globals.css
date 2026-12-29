@@ -212,7 +212,12 @@ textarea {
     background-color var(--speed) var(--ease),
     border-color var(--speed) var(--ease),
     color var(--speed) var(--ease),
-    box-shadow var(--speed) var(--ease);
+    box-shadow var(--speed) var(--ease),
+    transform var(--speed) var(--ease);
+}
+
+.btn .icon {
+  transition: transform var(--speed) var(--ease);
 }
 
 .btn--primary {
@@ -299,6 +304,61 @@ textarea {
   background: var(--brand-50);
 }
 
+.btn--link:hover:not(:disabled) {
+  color: var(--brand-hover);
+  text-decoration-thickness: 2px;
+}
+
+/* Hover motion: only on devices with a real pointer, so taps on phones don't leave buttons "stuck" lifted */
+@media (hover: hover) {
+  .btn:not(:disabled):not(.btn--link):hover {
+    transform: translateY(-2px);
+  }
+
+  .btn--primary:hover {
+    box-shadow: 0 8px 18px rgba(10, 54, 163, 0.28);
+  }
+
+  .btn--peach:hover {
+    box-shadow: 0 8px 18px rgba(242, 154, 74, 0.32);
+  }
+
+  .btn--ghost:hover,
+  .btn--outline:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+    box-shadow: 0 6px 14px rgba(14, 26, 58, 0.08);
+  }
+
+  .btn--save:hover {
+    box-shadow: 0 6px 14px rgba(10, 54, 163, 0.14);
+  }
+
+  /* Icons react too: the external-link arrow points the way, the plus spins, the bookmark pops, the X turns */
+  .btn--primary:hover .icon,
+  .btn--block:hover .icon {
+    transform: translate(2px, -2px);
+  }
+
+  .btn--peach:hover .icon {
+    transform: rotate(90deg);
+  }
+
+  .btn--save:hover .icon {
+    transform: scale(1.18);
+  }
+
+  .dialog__head .btn--icon:hover .icon {
+    transform: rotate(90deg);
+  }
+}
+
+/* Pressing any button gives a small squash */
+.btn:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
 /* ---------- Header ---------- */
 
 .site-header {
@@ -362,10 +422,14 @@ textarea {
   font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
+  transition:
+    color var(--speed) var(--ease),
+    border-color var(--speed) var(--ease);
 }
 
 .site-nav__link:hover {
   color: var(--brand);
+  border-bottom-color: var(--mint);
 }
 
 .site-nav__link[aria-current='page'] {
@@ -674,11 +738,25 @@ a.social__link:hover {
   background: var(--tint);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--speed) var(--ease);
+  transition:
+    background-color var(--speed) var(--ease),
+    transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
 }
 
 .closing__item:hover {
   background: var(--brand-50);
+}
+
+@media (hover: hover) {
+  .closing__item:hover {
+    transform: translateX(4px);
+    box-shadow: inset 3px 0 0 var(--brand);
+  }
+}
+
+.closing__item:active {
+  transform: scale(0.98);
 }
 
 .closing__text {
@@ -782,11 +860,29 @@ a.social__link:hover {
   transition:
     background-color var(--speed) var(--ease),
     border-color var(--speed) var(--ease),
-    color var(--speed) var(--ease);
+    color var(--speed) var(--ease),
+    transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
 }
 
 .pill:hover {
   border-color: var(--brand);
+}
+
+.pill:not([aria-pressed='true']):hover {
+  background: var(--brand-50);
+  color: var(--brand);
+}
+
+@media (hover: hover) {
+  .pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(10, 54, 163, 0.14);
+  }
+}
+
+.pill:active {
+  transform: scale(0.95);
 }
 
 .pill[aria-pressed='true'] {
@@ -864,6 +960,16 @@ a.social__link:hover {
 .opp-card:hover {
   border-color: #c3cde4;
   box-shadow: var(--shadow);
+}
+
+.opp-card .art-tile svg {
+  transition: transform 260ms var(--ease);
+}
+
+@media (hover: hover) {
+  .opp-card:hover .art-tile svg {
+    transform: rotate(-6deg) scale(1.1);
+  }
 }
 
 .opp-card__head {
@@ -1032,6 +1138,30 @@ a.social__link:hover {
 .cta:hover {
   box-shadow: var(--shadow);
   transform: translateY(-1px);
+}
+
+.cta__art,
+.cta > .icon {
+  transition: transform 260ms var(--ease);
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(14, 26, 58, 0.12);
+  }
+
+  .cta:hover .cta__art {
+    transform: rotate(-6deg) scale(1.08);
+  }
+
+  .cta:hover > .icon {
+    transform: rotate(90deg);
+  }
+}
+
+.cta:active {
+  transform: scale(0.99);
 }
 
 .cta__body {
@@ -1734,6 +1864,82 @@ a.social__link:hover {
 
 .closed-page__back {
   margin-top: 24px;
+}
+
+/* ---------- Motion: page entrance and scroll animations ---------- */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes header-lift {
+  to {
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 6px 20px rgba(14, 26, 58, 0.08);
+  }
+}
+
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* On load: the hero text and the "Closing soonest" card rise in one after the other */
+  .hero__main {
+    animation: rise-in 600ms var(--ease) both;
+  }
+
+  .hero__side {
+    animation: rise-in 600ms var(--ease) 140ms both;
+  }
+
+  /*
+   * On scroll (browsers with scroll-driven animations: Chrome, Edge, Safari 26+).
+   * Elsewhere everything simply shows, with no animation.
+   * Uses the individual translate/scale properties so the hover lift (transform) still works.
+   */
+  @supports (animation-timeline: view()) {
+    .filterbar,
+    .opp-card,
+    .cta {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* Header frosts and gains a shadow over the first 120px of scrolling */
+    .site-header {
+      animation: header-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
+    }
+
+    /* A thin mint progress bar along the bottom of the header shows how far down the page you are */
+    .site-header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--mint), var(--brand));
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
 }
 
 /* ---------- Reduced motion ---------- */
