@@ -52,12 +52,23 @@ The **Ask for guidance** page (`/guidance`) sends students' questions through [F
 | Path | What it holds |
 | --- | --- |
 | `src/app/` | `layout.jsx` (header, footer, metadata), `page.jsx`, `globals.css`, `icon.svg` |
-| `src/components/` | Reusable UI: `OpportunityExplorer` (page state), `SearchHero`, `ClosingSoon`, `FilterPanel`, `SegmentedControl`, `Results`, `OpportunityCard`, `OpportunityDetail`, `SubmitOpportunity`, `Dialog`, `Field`, `Badges`, `Deadline`, `ApplyLink`, `SaveButton`, `Icon` |
-| `src/data/taxonomy.js` | Types, scopes, sectors, academic levels and quick filters |
-| `src/data/opportunities.js` | Seed opportunities with official URLs |
-| `src/lib/` | Pure logic: search, filters, sorting, grouping, deadlines (`opportunities.js`) and form validation (`submission.js`), with tests |
+| `src/components/` | Reusable UI: `OpportunityExplorer` (page state), `SiteHeader`, `SearchHero`, `ClosingSoon`, `Results`, `OpportunityCard`, `OpportunityDetail`, `SubmitOpportunity`, `Dialog`, `Field`, `Badges`, `Deadline`, `ApplyLink`, `SaveButton`, `Icon` |
+| `src/data/taxonomy.js` | Types, scopes, sectors, academic levels and filter pills |
+| `src/data/opportunities.js` | Hand-checked opportunities with official URLs, plus approved agent finds |
+| `src/data/discovered.js` | Opportunities found by the discovery agent, each `pending`, `approved` or `rejected` |
+| `src/lib/` | Pure logic: search, filters, sorting, grouping, deadlines (`opportunities.js`), form validation (`submission.js`) and checks for agent finds (`discovery.js`), with tests |
+| `scripts/` | The discovery agent (`discover.mjs`) and the review command (`review.mjs`) |
 | `src/hooks/` | `useSavedIds` (localStorage bookmarks) and `useToday` (today's date on the device) |
 
 ## Keeping the data honest
 
 Seed URLs and deadlines were checked on 18 December 2026. A `deadline` is only filled in when a current date was found. `deadlineIsEstimate` marks dates based on past cycles, and `deadlineNote` explains rolling or closed rounds. Re-check before each new application season.
+
+## Finding new opportunities with the AI agent
+
+A Claude-powered agent searches the web for new scholarships and internships. It confirms each one on its official page and suggests it for the site. Nothing goes live until you approve it.
+
+1. **Sign in to the Claude API once.** Run `ant auth login`, or set `ANTHROPIC_API_KEY`. This uses a Claude Console account, which is separate from claude.ai, and each run is billed to it.
+2. **Run the agent:** `npm run discover`. Add `-- --max 10` to ask for more finds, or `-- "engineering master's in Germany"` to steer the search. Each find is checked against the site's data rules, compared with existing listings and link-tested, then saved to `src/data/discovered.js` as `pending`. The run ends with a list of finds and an approximate cost.
+3. **Review:** `npm run review` lists the pending finds. Open each official link yourself, then run `npm run review -- approve <id>` or `npm run review -- reject <id>`. Rejected finds stay in the file, so the agent never suggests them again.
+4. **Publish:** commit `src/data/discovered.js`. Approved finds then appear alongside the hand-checked listings.

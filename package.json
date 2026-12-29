@@ -8,9 +8,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "vitest run"
+    "test": "vitest run",
+    "discover": "node scripts/discover.mjs",
+    "review": "node scripts/review.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"

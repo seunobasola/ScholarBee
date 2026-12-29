@@ -10,9 +10,13 @@
  * Programmes change every year, so the app always tells people to confirm on the official site.
  */
 
+import { approvedOpportunities } from '../lib/discovery.js';
+import { DISCOVERED } from './discovered.js';
+
 export const LAST_CHECKED = '2026-12-18';
 
-export const OPPORTUNITIES = [
+/** Hand-checked listings. Agent finds live in discovered.js and join these once approved. */
+export const CURATED = [
   {
     id: 'nlng-undergraduate-scholarship',
     title: 'NLNG Undergraduate Scholarship Scheme',
@@ -592,3 +596,6 @@ export const OPPORTUNITIES = [
     url: 'https://www.rhodeshouse.ox.ac.uk/scholarships/applications/west-africa/',
   },
 ];
+
+/** Everything the site shows: the curated listings plus approved agent finds. */
+export const OPPORTUNITIES = [...CURATED, ...approvedOpportunities(DISCOVERED)];
