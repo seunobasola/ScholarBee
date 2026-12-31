@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { LAST_CHECKED } from '../data/opportunities.js';
+import { THEME_SCRIPT } from '../lib/theme.js';
 import SiteHeader from '../components/SiteHeader.jsx';
 import SocialLinks from '../components/SocialLinks.jsx';
 
@@ -18,7 +19,11 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#ffffff',
+  // Browser bar colour on phones: follows the device's light/dark setting
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#1b202e' },
+  ],
   width: 'device-width',
   initialScale: 1,
 };
@@ -30,7 +35,18 @@ const checked = new Intl.DateTimeFormat('en-NG', { day: 'numeric', month: 'long'
 export default function RootLayout({ children }) {
   return (
     // data-scroll-behavior: Next.js pauses CSS smooth scrolling during page changes
-    <html lang="en-NG" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable}`}>
+    // data-theme: light by default; the head script swaps in the saved or device theme before first paint,
+    // so suppressHydrationWarning lets React accept the attribute it changed
+    <html
+      lang="en-NG"
+      data-scroll-behavior="smooth"
+      data-theme="light"
+      className={`${sans.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to content

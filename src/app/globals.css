@@ -41,6 +41,76 @@
   --shadow-lg: 0 20px 50px rgba(14, 26, 58, 0.25);
   --speed: 160ms;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Colours that change between light and dark mode */
+  --surface: #ffffff; /* cards, panels, inputs */
+  --on-brand: #ffffff; /* text on --brand fills (primary buttons, selected pills) */
+  --on-accent: #0e1a3a; /* text on mint and peach fills: always dark */
+  --promo: #0a36a3; /* subscribe card */
+  --header-bg: rgba(255, 255, 255, 0.96);
+  --header-bg-scrolled: rgba(255, 255, 255, 0.86);
+  --header-shadow: 0 6px 20px rgba(14, 26, 58, 0.08);
+  --overlay: rgba(14, 26, 58, 0.55); /* behind dialogs */
+  --card-hover-line: #c3cde4;
+  --soon: #a4430a; /* "N days left" text */
+  --error-line: #fecaca;
+  --success: #0d8a77;
+  /* Soft tiles behind the drawn illustrations: they stay light in dark mode so the drawings read */
+  --art-peach: #fff0e0;
+  --art-mint: #c8f6ee;
+  --art-blue: #e1e8fb;
+
+  color-scheme: light;
+}
+
+/*
+ * Dark mode: soft blue-gray shades (never pure black) that keep the navy character of the light design.
+ * Navy fills become a light periwinkle so buttons and links stay readable; mint and peach stay as
+ * bright accents with dark text on them.
+ */
+[data-theme='dark'] {
+  --ink: #eef1f8;
+  --text: #c5cbdb;
+  --muted: #9aa3ba;
+  --line: #343c50;
+  --line-soft: #2b3244;
+  --canvas: #161a23;
+  --hero: #1b2030;
+  --tint: #2a3142;
+  --surface: #212736;
+
+  --brand: #8fb0ff;
+  --brand-hover: #aac4ff;
+  --brand-50: #283452;
+  --on-brand: #131a2b;
+
+  --mint-soft: #1c3836;
+  --peach-soft: #3a2e26;
+  --blue-soft: #283553;
+  --blue-ink: #c6d4ff;
+  --red-50: #3b2428;
+  --red-700: #ff9c9c;
+
+  --focus: #8fb0ff;
+
+  --shadow-sm: 0 1px 2px rgba(6, 9, 16, 0.4);
+  --shadow: 0 2px 6px rgba(6, 9, 16, 0.35), 0 10px 24px rgba(6, 9, 16, 0.35);
+  --shadow-lg: 0 20px 50px rgba(6, 9, 16, 0.6);
+
+  --promo: #1e2b52;
+  --header-bg: rgba(27, 32, 46, 0.94);
+  --header-bg-scrolled: rgba(27, 32, 46, 0.86);
+  --header-shadow: 0 6px 20px rgba(6, 9, 16, 0.45);
+  --overlay: rgba(9, 12, 20, 0.72);
+  --card-hover-line: #4b5672;
+  --soon: #ffb57d;
+  --error-line: #6b3238;
+  --success: #5fdcc9;
+  --art-peach: #f2dfcb;
+  --art-mint: #c2ebe3;
+  --art-blue: #d2dcf5;
+
+  color-scheme: dark;
 }
 
 *,
@@ -135,7 +205,7 @@ textarea {
   padding: 10px 16px;
   border-radius: var(--radius-sm);
   background: var(--ink);
-  color: var(--white);
+  color: var(--surface);
   font-weight: 600;
   text-decoration: none;
 }
@@ -222,7 +292,7 @@ textarea {
 
 .btn--primary {
   background: var(--brand);
-  color: var(--white);
+  color: var(--on-brand);
 }
 
 .btn--primary:hover {
@@ -240,7 +310,7 @@ textarea {
 .btn--peach {
   border-radius: 999px;
   background: var(--peach);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .btn--peach:hover {
@@ -250,7 +320,7 @@ textarea {
 .btn--outline {
   border-color: var(--brand);
   color: var(--brand);
-  background: var(--white);
+  background: var(--surface);
 }
 
 .btn--outline:hover {
@@ -260,7 +330,7 @@ textarea {
 .btn--ghost {
   color: var(--text);
   border-color: var(--line);
-  background: var(--white);
+  background: var(--surface);
 }
 
 .btn--ghost:hover {
@@ -290,7 +360,7 @@ textarea {
 .btn--save {
   color: var(--ink);
   border-color: var(--line);
-  background: var(--white);
+  background: var(--surface);
 }
 
 .btn--save:hover {
@@ -365,7 +435,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -396,7 +466,7 @@ textarea {
   height: 36px;
   border-radius: 10px;
   background: var(--peach);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .brand__name span {
@@ -554,7 +624,7 @@ textarea {
   height: 40px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   transition:
     background-color var(--speed) var(--ease),
@@ -648,7 +718,7 @@ a.social__link:hover {
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
   transition: box-shadow var(--speed) var(--ease);
 }
@@ -704,7 +774,7 @@ a.social__link:hover {
   padding: 20px 24px 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -806,7 +876,7 @@ a.social__link:hover {
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--white);
+  background: var(--surface);
 }
 
 .filterbar__pills {
@@ -888,7 +958,7 @@ a.social__link:hover {
 .pill[aria-pressed='true'] {
   border-color: var(--brand);
   background: var(--brand);
-  color: var(--white);
+  color: var(--on-brand);
   font-weight: 600;
 }
 
@@ -939,7 +1009,7 @@ a.social__link:hover {
 .card {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -951,14 +1021,14 @@ a.social__link:hover {
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--white);
+  background: var(--surface);
   transition:
     box-shadow var(--speed) var(--ease),
     border-color var(--speed) var(--ease);
 }
 
 .opp-card:hover {
-  border-color: #c3cde4;
+  border-color: var(--card-hover-line);
   box-shadow: var(--shadow);
 }
 
@@ -1000,20 +1070,20 @@ a.social__link:hover {
 .art-tile--business,
 .art-tile--briefcase,
 .art-tile--plane {
-  background: var(--peach-soft);
+  background: var(--art-peach);
 }
 
 .art-tile--stem,
 .art-tile--health,
 .art-tile--agriculture,
 .art-tile--map {
-  background: var(--mint-soft);
+  background: var(--art-mint);
 }
 
 .art-tile--tech,
 .art-tile--humanities,
 .art-tile--globe {
-  background: var(--blue-soft);
+  background: var(--art-blue);
 }
 
 .opp-card__head .btn--icon {
@@ -1033,7 +1103,7 @@ a.social__link:hover {
 .opp-card__head .btn--save.is-saved {
   border-color: var(--brand);
   background: var(--brand);
-  color: var(--white);
+  color: var(--on-brand);
 }
 
 .opp-card__body {
@@ -1096,7 +1166,7 @@ a.social__link:hover {
 }
 
 .opp-card__deadline--soon {
-  color: #a4430a;
+  color: var(--soon);
   font-weight: 600;
 }
 
@@ -1198,7 +1268,7 @@ a.social__link:hover {
 .cta--peach {
   border-color: #f6c792;
   background: var(--peach);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .cta--mint {
@@ -1338,7 +1408,7 @@ a.social__link:hover {
   padding: 28px 20px;
   border: 1px dashed var(--line);
   border-radius: var(--radius-lg);
-  background: var(--white);
+  background: var(--surface);
 }
 
 .empty__title {
@@ -1378,7 +1448,7 @@ a.social__link:hover {
 }
 
 .dialog::backdrop {
-  background: rgba(14, 26, 58, 0.55);
+  background: var(--overlay);
 }
 
 .dialog[open] {
@@ -1396,7 +1466,7 @@ a.social__link:hover {
   display: grid;
   gap: 16px;
   padding: 20px 16px 24px;
-  background: var(--white);
+  background: var(--surface);
   border-radius: inherit;
 }
 
@@ -1540,7 +1610,7 @@ a.social__link:hover {
 
 .form__summary {
   padding: 10px 14px;
-  border: 1px solid #fecaca;
+  border: 1px solid var(--error-line);
   border-radius: var(--radius-sm);
   background: var(--red-50);
   color: var(--red-700);
@@ -1582,7 +1652,7 @@ a.social__link:hover {
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   font-size: 1rem;
   transition: border-color var(--speed) var(--ease);
@@ -1629,7 +1699,7 @@ a.social__link:hover {
   padding: 28px 20px;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--brand);
+  background: var(--promo);
   color: #dfe7ff;
 }
 
@@ -1683,7 +1753,7 @@ a.social__link:hover {
   height: 48px;
   border-radius: 14px;
   background: var(--mint);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .subscribe__title {
@@ -1747,7 +1817,7 @@ a.social__link:hover {
   padding: 10px 26px;
   border-radius: 999px;
   background: var(--mint);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .subscribe__submit:hover {
@@ -1830,7 +1900,7 @@ a.social__link:hover {
   border: 1px solid var(--line);
   border-left: 4px solid var(--brand);
   border-radius: var(--radius);
-  background: var(--white);
+  background: var(--surface);
   box-shadow: 0 18px 40px rgba(14, 26, 58, 0.18);
   pointer-events: auto;
   animation: toast-in 380ms var(--ease) both;
@@ -1851,7 +1921,7 @@ a.social__link:hover {
 }
 
 .toast--success .toast__icon {
-  color: #0d8a77;
+  color: var(--success);
 }
 
 .toast--error .toast__icon {
@@ -2031,7 +2101,7 @@ a.social__link:hover {
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -2189,6 +2259,198 @@ a.social__link:hover {
   margin-top: 24px;
 }
 
+/* ---------- Theme toggle (sun / moon) ---------- */
+
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    color var(--speed) var(--ease),
+    transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+/* On small screens it sits after the Submit button; from 860px the nav takes the free space */
+.site-header__submit + .theme-toggle {
+  margin-left: 0;
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  transition:
+    transform 420ms var(--ease),
+    opacity 260ms var(--ease);
+}
+
+/* Light mode shows the moon (switch to dark); dark mode shows the sun (switch to light) */
+.theme-toggle__sun {
+  color: #f2a23a;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+.theme-toggle__moon {
+  color: var(--brand);
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+[data-theme='dark'] .theme-toggle__sun {
+  color: #ffc46b;
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+[data-theme='dark'] .theme-toggle__moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+.theme-toggle:hover {
+  border-color: var(--brand);
+  background: var(--brand-50);
+}
+
+@media (hover: hover) {
+  .theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(14, 26, 58, 0.12);
+  }
+
+  .theme-toggle:hover .theme-toggle__icon {
+    rotate: 15deg;
+  }
+}
+
+.theme-toggle:active {
+  transform: scale(0.92);
+}
+
+/* Smooth colour change when switching themes (the class is added only for the switch itself) */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 300ms var(--ease),
+    border-color 300ms var(--ease),
+    color 300ms var(--ease),
+    fill 300ms var(--ease),
+    box-shadow 300ms var(--ease) !important;
+}
+
+/* ---------- Dark mode adjustments ---------- */
+
+/* Soft tinted panels: dark backgrounds with light, tinted text */
+[data-theme='dark'] .notice,
+[data-theme='dark'] .detail__safety,
+[data-theme='dark'] .contact-done__title,
+[data-theme='dark'] .closed-card__next dt {
+  color: #9cf0e3;
+}
+
+[data-theme='dark'] .notice {
+  border-color: #2f5f5a;
+}
+
+[data-theme='dark'] .badge--submitted,
+[data-theme='dark'] .notice--warning {
+  border-color: #6a4c34;
+  color: #ffd3a8;
+}
+
+[data-theme='dark'] .watch-tips {
+  border-color: #5a4535;
+}
+
+[data-theme='dark'] .deadline--soon .icon {
+  color: var(--soon);
+}
+
+/* Bottom tiles: tinted dark versions of the peach and mint tiles */
+[data-theme='dark'] .cta--peach {
+  border-color: #5a4535;
+  background: #33291f;
+  color: var(--text);
+}
+
+[data-theme='dark'] .cta--mint {
+  border-color: #2f5f5a;
+  background: #1b3533;
+  color: var(--text);
+}
+
+[data-theme='dark'] .cta--peach .cta__title {
+  color: #ffd3a8;
+}
+
+[data-theme='dark'] .cta--mint .cta__title {
+  color: #9cf0e3;
+}
+
+[data-theme='dark'] .cta--peach .cta__art {
+  background: var(--art-peach);
+}
+
+[data-theme='dark'] .cta--mint .cta__art {
+  background: var(--art-mint);
+}
+
+[data-theme='dark'] .cta:hover {
+  box-shadow: 0 14px 30px rgba(6, 9, 16, 0.5);
+}
+
+/* Subscribe card: soft edge so the navy card separates from the gray page */
+[data-theme='dark'] .subscribe__card {
+  border: 1px solid #2d3d6b;
+}
+
+[data-theme='dark'] .subscribe .field input {
+  border-color: #3b4c7d;
+  background: #2a3556;
+}
+
+[data-theme='dark'] .subscribe .field input:hover {
+  border-color: var(--mint);
+}
+
+/* The illustration banner in the popup: slightly softer so it does not glare */
+[data-theme='dark'] .detail__banner {
+  filter: brightness(0.92);
+}
+
+/* Social buttons and header shadows read better a little stronger on dark */
+[data-theme='dark'] .theme-toggle:hover {
+  box-shadow: 0 6px 14px rgba(6, 9, 16, 0.45);
+}
+
+[data-theme='dark'] .toast {
+  border-color: var(--line);
+  box-shadow: 0 18px 40px rgba(6, 9, 16, 0.55);
+}
+
+[data-theme='dark'] .toast--success {
+  border-left-color: #5fdcc9;
+}
+
+[data-theme='dark'] .toast--error {
+  border-left-color: var(--red-700);
+}
+
 /* ---------- Motion: page entrance and scroll animations ---------- */
 
 @keyframes rise-in {
@@ -2206,8 +2468,8 @@ a.social__link:hover {
 
 @keyframes header-lift {
   to {
-    background: rgba(255, 255, 255, 0.86);
-    box-shadow: 0 6px 20px rgba(14, 26, 58, 0.08);
+    background: var(--header-bg-scrolled);
+    box-shadow: var(--header-shadow);
   }
 }
 

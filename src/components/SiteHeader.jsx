@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Icon from './Icon.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 
 /** Event the home page listens for to open the "Submit an opportunity" form. */
 export const SUBMIT_EVENT = 'scholarbee:submit';
@@ -13,7 +14,7 @@ const NAV = [
   { href: '/guidance', label: 'Ask for guidance', path: '/guidance' },
 ];
 
-/** Logo, main links and the "Submit opportunity" button. */
+/** Logo, main links, the "Submit opportunity" button and the light/dark mode toggle. */
 export default function SiteHeader() {
   const pathname = usePathname()?.replace(/\/$/, '') || '/';
   const router = useRouter();
@@ -58,6 +59,8 @@ export default function SiteHeader() {
             Submit<span className="site-header__submit-long"> opportunity</span>
           </span>
         </button>
+
+        <ThemeToggle />
       </div>
     </header>
   );
