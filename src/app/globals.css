@@ -1616,6 +1616,329 @@ a.social__link:hover {
   content: '! ';
 }
 
+/* ---------- Subscribe: new scholarship alerts ---------- */
+
+.subscribe {
+  padding-top: 48px;
+}
+
+.subscribe__card {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  padding: 28px 20px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--brand);
+  color: #dfe7ff;
+}
+
+/* Soft mint and peach glows in the corners */
+.subscribe__card::before,
+.subscribe__card::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.subscribe__card::before {
+  top: -90px;
+  right: -60px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(130, 239, 223, 0.35), transparent 70%);
+}
+
+.subscribe__card::after {
+  bottom: -110px;
+  left: -70px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255, 220, 182, 0.25), transparent 70%);
+}
+
+.subscribe__card > * {
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .subscribe__card {
+    padding: 36px;
+  }
+}
+
+.subscribe__intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.subscribe__badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.subscribe__title {
+  color: var(--white);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.subscribe__text {
+  max-width: 560px;
+  margin-top: 6px;
+}
+
+.subscribe__form {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .subscribe__form {
+    grid-template-columns: 1fr 1.3fr auto;
+  }
+}
+
+.subscribe .field__label {
+  color: var(--white);
+  font-size: 0.9rem;
+}
+
+.subscribe .field input {
+  border-color: transparent;
+  border-radius: 999px;
+  padding: 10px 18px;
+  min-height: 48px;
+}
+
+.subscribe .field input:hover {
+  border-color: var(--mint);
+}
+
+.subscribe .field input:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.subscribe .field--error input {
+  border-color: #ffb4a8;
+  box-shadow: 0 0 0 2px #ffb4a8;
+}
+
+/* Errors on the navy card need a light colour to stay readable */
+.subscribe .field__error {
+  color: #ffd2ca;
+}
+
+.subscribe__submit {
+  min-height: 48px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.subscribe__submit:hover {
+  background: #a5f5ea;
+}
+
+@media (min-width: 768px) {
+  /* Line the button up with the text boxes, below their labels */
+  .subscribe__submit {
+    margin-top: calc(0.9rem * 1.5 + 6px);
+  }
+}
+
+@media (hover: hover) {
+  .subscribe__submit:hover {
+    box-shadow: 0 8px 20px rgba(130, 239, 223, 0.35);
+  }
+
+  /* The bell rings instead of the arrow nudge other primary buttons get */
+  .subscribe__submit:hover .icon {
+    transform: none;
+    animation: bell-ring 600ms var(--ease);
+  }
+}
+
+@keyframes bell-ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(16deg);
+  }
+  40% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(9deg);
+  }
+  80% {
+    transform: rotate(-5deg);
+  }
+}
+
+.subscribe__privacy {
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+/* ---------- Toast notification ---------- */
+
+.toast-region {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .toast-region {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+.toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+  padding: 16px 14px 18px 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: 0 18px 40px rgba(14, 26, 58, 0.18);
+  pointer-events: auto;
+  animation: toast-in 380ms var(--ease) both;
+}
+
+.toast--success {
+  border-left-color: #12a58f;
+}
+
+.toast--error {
+  border-left-color: var(--red-700);
+}
+
+.toast__icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 1px;
+}
+
+.toast--success .toast__icon {
+  color: #0d8a77;
+}
+
+.toast--error .toast__icon {
+  color: var(--red-700);
+}
+
+.toast__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.toast__title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.toast__message {
+  margin-top: 2px;
+  color: var(--text);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.toast__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: -6px -4px 0 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color var(--speed) var(--ease),
+    color var(--speed) var(--ease);
+}
+
+.toast__close:hover {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+/* Countdown bar: the toast closes when it runs out; it pauses while hovered or focused */
+.toast__timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--mint), var(--brand));
+  transform-origin: left;
+  animation: toast-timer 6s linear forwards;
+}
+
+.toast--error .toast__timer {
+  background: var(--red-700);
+}
+
+.toast:hover .toast__timer,
+.toast:focus-within .toast__timer {
+  animation-play-state: paused;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
 /* ---------- Inner pages (guidance, closed) ---------- */
 
 .page-hero {
@@ -1912,7 +2235,8 @@ a.social__link:hover {
   @supports (animation-timeline: view()) {
     .filterbar,
     .opp-card,
-    .cta {
+    .cta,
+    .subscribe__card {
       animation: rise-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
@@ -1954,5 +2278,11 @@ a.social__link:hover {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  /* The toast still closes on its own: keep its countdown running, just without showing the bar move */
+  .toast .toast__timer {
+    animation: toast-timer 6s linear forwards !important;
+    opacity: 0;
   }
 }
